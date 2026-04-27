@@ -1,0 +1,675 @@
+/* === Reset & 全域設定 === */
+:root {
+    --bg-color: #050505; /* 更深的黑 */
+    --bg-surface: #121212; /* 具有金屬感的深灰面 */
+    --text-white: #ffffff;
+    --text-primary: #e0e0e0; /* 迷霧灰 */
+    --text-secondary: #888888;
+    
+    /* 收斂的 Cyberpunk 色彩 */
+    --neon-blue: #00f2ff; /* 賽博藍/青色 */
+    --neon-red: #ff003c;  /* 賽博紅/洋紅 */
+    --border-dark: #222222;
+    --border-glow-blue: rgba(0, 242, 255, 0.3);
+    --border-glow-red: rgba(255, 0, 60, 0.3);
+    
+    /* 精準的霓虹光暈 */
+    --glow-blue: 0 0 8px var(--neon-blue);
+    --glow-red: 0 0 8px var(--neon-red);
+    
+    /* 新增：散熱片與導管色 */
+    --heatsink-dark: #1a1a1a;
+    
+    --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-mono); /* 全站改為等寬字體，強化硬派感 */
+    line-height: 1.6;
+    letter-spacing: 0.05em; /* 稍微拉開字距 */
+    
+    /* 強化：更細膩、具有電路藍圖感的藍色霓虹網格背景 */
+    background-image: 
+        linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    position: relative;
+}
+
+/* 新增：陰暗憂鬱的微弱掃描線效應 */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.03),
+        rgba(0, 0, 0, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 999;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* === 共用文字顏色 === */
+.text-white { color: var(--text-white); }
+.text-blue { color: var(--neon-blue); text-shadow: var(--glow-blue); }
+.text-red { color: var(--neon-red); text-shadow: var(--glow-red); }
+
+/* === Typography (排版) === */
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: inline-block;
+    color: var(--text-highlight);
+    position: relative;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* 修改：標題前的紅色裝飾 (收斂光暈) */
+.title-prefix {
+    color: var(--neon-red);
+    font-size: 1.5rem;
+    text-shadow: none;
+}
+
+/* 修改：標題下的收斂霓虹線條 */
+.section-title::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--neon-blue);
+    box-shadow: none;
+}
+
+/* === Navbar === */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: rgba(5, 5, 5, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--neon-blue);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-family: var(--font-mono);
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--neon-blue);
+    text-shadow: var(--glow-blue);
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    font-family: var(--font-mono);
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--neon-red);
+    text-shadow: var(--glow-red);
+}
+
+/* === Hero Section === */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 70px;
+}
+
+/* 修改：改為紅色系統提示 (收斂光暈) */
+.tech-badge {
+    color: var(--neon-red);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+    text-shadow: none;
+    padding: 4px 8px;
+    border: 1px solid rgba(255, 0, 60, 0.3);
+    background-color: rgba(255, 0, 60, 0.05);
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: var(--text-primary);
+}
+
+/* 修改：姓名改為藍色高亮 (收斂光暈) */
+.hero-title .highlight {
+    color: var(--neon-blue);
+    text-shadow: none;
+}
+
+/* 游標保持紅色閃爍 */
+.cursor {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    background-color: var(--neon-red);
+    vertical-align: text-bottom;
+    margin-left: 5px;
+    animation: blink 1s step-end infinite;
+    box-shadow: none;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 4rem;
+    max-width: 700px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* 按鈕設計：收斂的線條感，Hover 爆發 */
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-family: var(--font-mono);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--neon-red);
+    position: relative;
+    background-color: transparent;
+    color: var(--neon-red);
+    text-shadow: none;
+}
+
+.btn:hover {
+    background-color: var(--neon-red);
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+}
+
+/* 按鈕 outline 設計：Hover 才爆發賽博藍光 */
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-dark);
+}
+
+.btn-outline:hover {
+    color: var(--neon-blue);
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+}
+
+/* === 新增：首頁電能武器視覺圖片樣式 === */
+.hero-content-wrapper {
+    position: relative;
+}
+
+.hero-weapon-wrapper {
+    position: absolute;
+    top: 50%;
+    right: -24px;
+    transform: translateY(-50%);
+    width: 100%;
+    max-width: 500px;
+    z-index: -1; /* 圖片在文字下方 */
+    opacity: 0.2; /* 預設暗淡，增加憂鬱感 */
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.hero-weapon-image {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 15px var(--glow-blue)); /* 增加光能武器的光暈 */
+}
+
+/* 當滑鼠懸停在 Hero 內容上時，圖片稍微亮起 */
+.hero-content-wrapper:hover .hero-weapon-wrapper {
+    opacity: 0.6;
+}
+
+/* === About Section === */
+.about-section {
+    padding: 120px 0;
+}
+
+/* 收斂的左側藍線裝飾 */
+.about-content {
+    max-width: 700px;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    padding-left: 1rem;
+    border-left: 2px solid var(--neon-blue);
+    background-color: rgba(0, 0, 0, 0.7); /* 加入憂鬱黑，與 About 做出區隔 */
+    box-shadow: inset var(--glow-blue), 0 0 15px rgba(0, 242, 255, 0.3); /* 收斂藍色霓虹框 */
+}
+
+.about-content p {
+    margin-bottom: 2rem;
+}
+
+/* 段落內的收斂霓虹強調 */
+.text-highlight-blue {
+    color: var(--neon-blue);
+    text-shadow: none;
+    font-weight: bold;
+}
+
+.text-highlight-red {
+    color: var(--neon-red);
+    text-shadow: none;
+    font-weight: bold;
+}
+
+/* === 動態區塊共用設定 === */
+.skills-section, .courses-section, .projects-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--border-dark);
+}
+
+/* 網格系統 (RWD: 手機單欄，電腦多欄) */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.courses-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* === Skills 視覺設計 === */
+.skill-category {
+    background-color: var(--bg-surface);
+    padding: 1.5rem;
+    border: 1px solid var(--border-dark);
+    border-left: 2px solid var(--neon-blue);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 新增：Skill 卡片背景電能導管裝飾圖案 */
+.skill-category::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 100px;
+    height: 100px;
+    background-image: 
+        linear-gradient(rgba(0, 242, 255, 0.05) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(0, 242, 255, 0.05) 2px, transparent 2px);
+    background-size: 20px 20px;
+    border: 1px solid rgba(0, 242, 255, 0.1);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.skill-title {
+    color: var(--text-white);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.skill-list {
+    list-style: none;
+}
+
+.skill-list li {
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+}
+
+/* === Courses & Projects 卡片設計 === */
+.card-item {
+    background-color: var(--bg-color);
+    padding: 1.5rem;
+    border: 1px solid var(--border-dark);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 新增：散熱片散熱孔裝飾背景 */
+.card-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+        0deg,
+        var(--heatsink-dark),
+        var(--heatsink-dark) 5px,
+        transparent 5px,
+        transparent 10px
+    );
+    border-left: 1px solid var(--border-dark);
+    pointer-events: none;
+}
+
+/* 新增：卡片左側收斂藍線裝飾 */
+.card-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background-color: var(--neon-blue);
+    box-shadow: var(--glow-blue);
+    opacity: 0.3; /* 預設暗淡 */
+    transition: opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 修改：卡片 Hover 互動全面爆發能量紅 */
+.card-item:hover {
+    border-color: var(--neon-red);
+    box-shadow: 0 4px 15px rgba(255, 0, 60, 0.1);
+    transform: translateY(-3px);
+}
+
+.card-item:hover::before {
+    background-color: var(--neon-red);
+    box-shadow: var(--glow-red);
+    opacity: 1;
+}
+
+.card-title {
+    color: var(--text-white);
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-subtitle {
+    color: var(--neon-red);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-mono);
+}
+
+.card-desc {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    flex-grow: 1; /* 讓按鈕可以對齊底部 */
+}
+
+/* === 新增：專案卡片診斷圖片裝飾 === */
+.card-image-wrapper {
+    width: 100%;
+    height: 150px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 圖片加入掃描線與憂鬱灰階濾鏡 */
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(0.6);
+    transition: filter 0.3s ease, brightness 0.3s ease;
+}
+
+/* Hover 時圖片亮起並恢復賽博霓虹 */
+.card-item:hover .card-image {
+    filter: grayscale(0%) brightness(1);
+    box-shadow: inset var(--glow-blue); /* 加入憂鬱 */
+}
+
+/* 專案技術標籤 Tech Tags */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tech-tag {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--neon-blue);
+    background-color: rgba(0, 242, 255, 0.05);
+    padding: 2px 8px;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+}
+
+/* 專案連結按鈕 (收斂) */
+.card-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    margin-right: 1rem;
+    transition: color 0.3s ease;
+}
+
+.card-links a:hover {
+    color: var(--neon-red);
+}
+
+/* === Contact Section === */
+.contact-section {
+    padding: 120px 0;
+    background-color: #000000; 
+    border-top: 2px solid var(--neon-red);
+    box-shadow: 0 -10px 20px rgba(255, 0, 85, 0.3);
+}
+
+.contact-desc {
+    color: var(--text-primary);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.contact-links {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* 修改：Contact 卡片 hovered 時賽博藍爆發 */
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 2rem;
+    background-color: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-mono); /* 改為等寬字體增添科技感 */
+    transition: all 0.4s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+    text-shadow: var(--glow-blue);
+    box-shadow: var(--glow-blue);
+}
+
+/* Icon 預設改為紅色 */
+.contact-icon {
+    font-size: 1.4rem;
+    color: var(--neon-red);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.contact-card:hover .contact-icon {
+    color: var(--neon-blue);
+    text-shadow: var(--glow-blue);
+}
+
+/* === Footer === */
+.footer {
+    text-align: center;
+    padding: 2.5rem 0;
+    color: #444444; /* 讓 footer 暗淡一點，不搶戲 */
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border-color);
+    background-color: #000000;
+}
+
+/* === 手機版響應式導覽列和 RWD 邏輯保持不變，確認其與 2077 收斂風格一致 === */
+
+/* === 新增：手機版漢堡選單按鈕設計 === */
+.mobile-menu-btn {
+    display: none; /* 電腦版隱藏 */
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001; /* 確保按鈕在選單最上層 */
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background-color: var(--neon-blue);
+    margin: 5px 0;
+    transition: all 0.3s ease;
+    box-shadow: var(--glow-blue);
+}
+
+/* === 響應式設計 (RWD) === */
+@media (max-width: 768px) {
+    /* 顯示漢堡按鈕 */
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    /* 將導覽列改為下拉式面板 */
+    .nav-links {
+        position: absolute;
+        top: 70px; /* 貼齊 Navbar 底部 */
+        left: 0;
+        width: 100%;
+        background-color: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 2px solid var(--neon-red);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0; /* 預設收起 */
+        gap: 2rem;
+        
+        /* 科技感閘門收起特效 */
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+    }
+
+    /* 透過 JS 加入 .active class 來展開選單 */
+    .nav-links.active {
+        max-height: 400px;
+        padding: 2rem 0;
+    }
+
+    /* 取消原本電腦版的左邊距 */
+    .nav-links a {
+        margin-left: 0;
+        font-size: 1.1rem;
+    }
+
+    /* 漢堡按鈕的動態變形：點擊後變成紅色的 X */
+    .mobile-menu-btn.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+        background-color: var(--neon-red);
+        box-shadow: var(--glow-red);
+    }
+    .mobile-menu-btn.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .mobile-menu-btn.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+        background-color: var(--neon-red);
+        box-shadow: var(--glow-red);
+    }
+
+    /* RWD: 卡片在手機上不顯示散熱片，且左側藍線改為全面紅霓虹 */
+    .card-item::after {
+        display: none;
+    }
+    
+    .card-item::before {
+        opacity: 1; /* 預設亮起 */
+        background-color: var(--neon-red);
+        box-shadow: var(--glow-red);
+    }
+
+    .hero-weapon-wrapper {
+        position: static;
+        top: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        margin-bottom: 2rem;
+        opacity: 1; /* 手機版不暗淡，直接亮起 */
+    }
+}
